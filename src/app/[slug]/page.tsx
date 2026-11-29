@@ -35,11 +35,20 @@ export async function generateMetadata({
       title: tool.seoTitle,
       description: tool.seoDescription,
       siteName: SITE_CONFIG.name,
+      images: [
+        {
+          url: "/logo/logo-stacked.png",
+          width: 1024,
+          height: 507,
+          alt: tool.name,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: tool.seoTitle,
       description: tool.seoDescription,
+      images: ["/logo/logo-stacked.png"],
     },
   };
 }

@@ -30,6 +30,7 @@ export function buildHomeJsonLd() {
         "@type": "Organization",
         name: SITE_CONFIG.name,
         url: SITE_CONFIG.url,
+        logo: `${SITE_CONFIG.url}/logo/logo-icon.png`,
       },
     },
   ];
@@ -62,6 +63,7 @@ export function buildToolJsonLd(tool: ToolDefinition) {
         "@type": "Organization",
         name: SITE_CONFIG.name,
         url: SITE_CONFIG.url,
+        logo: `${SITE_CONFIG.url}/logo/logo-icon.png`,
       },
     },
     {

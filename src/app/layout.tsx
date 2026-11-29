@@ -26,11 +26,20 @@ export const metadata: Metadata = {
     url: SITE_CONFIG.url,
     title: `${SITE_CONFIG.name} — Free Smart PDF, Image, Vector & QR Tools`,
     description: SITE_CONFIG.description,
+    images: [
+      {
+        url: "/logo/logo-stacked.png",
+        width: 1024,
+        height: 507,
+        alt: "FreeTechTools.online — Smart File & QR Suite",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — Free Smart PDF, Image, Vector & QR Tools`,
     description: SITE_CONFIG.description,
+    images: ["/logo/logo-stacked.png"],
   },
 };
 

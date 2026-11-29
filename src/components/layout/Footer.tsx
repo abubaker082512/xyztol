@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck, Sparkles, ExternalLink } from "lucide-react";
+import { ShieldCheck, ExternalLink } from "lucide-react";
 import { SITE_CONFIG, TOOL_CATEGORIES } from "@/config/site";
 import { TOOLS } from "@/config/tools";
 
@@ -16,13 +16,12 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div>
-            <Link href="/" className="inline-flex items-center gap-2 font-bold text-slate-900">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-                <Sparkles className="h-4 w-4" />
-              </span>
-              <span>
-                FreeTechTools<span className="text-blue-600">.online</span>
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <img
+                src="/logo/logo-horizontal.png"
+                alt="FreeTechTools.online — Smart File & QR Suite"
+                className="h-9 w-auto object-contain"
+              />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
               Fast, zero-upload PDF, Image, Vector SVG, Photoshop PSD, and QR Code utilities running 100% locally inside your browser.

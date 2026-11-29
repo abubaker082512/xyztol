@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useMemo } from "react";
-import { Search, Sparkles, Menu, X } from "lucide-react";
+import { Search, Menu, X } from "lucide-react";
 import { SITE_CONFIG, TOOL_CATEGORIES } from "@/config/site";
 import { TOOLS } from "@/config/tools";
 
@@ -27,18 +27,12 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm transition group-hover:bg-blue-700">
-            <Sparkles className="h-5 w-5" />
-          </span>
-          <div className="flex flex-col leading-none">
-            <span className="text-base font-bold tracking-tight text-slate-900">
-              FreeTechTools<span className="text-blue-600">.online</span>
-            </span>
-            <span className="text-[11px] font-medium text-slate-500">
-              Smart File &amp; QR Suite
-            </span>
-          </div>
+        <Link href="/" className="flex items-center shrink-0">
+          <img
+            src="/logo/logo-horizontal.png"
+            alt="FreeTechTools.online — Smart File & QR Suite"
+            className="h-9 w-auto sm:h-10 object-contain"
+          />
         </Link>
 
         {/* Desktop Nav */}
