@@ -1,5 +1,37 @@
-import { SITE_CONFIG } from "@/config/site";
+import type { Metadata } from "next";
+import { SITE_CONFIG, TOOL_CATEGORIES, type CategoryMeta, type ToolCategoryId } from "@/config/site";
 import type { ToolDefinition } from "@/config/tools";
+
+export function buildCategoryMetadata(categoryId: ToolCategoryId): Metadata {
+  const cat = TOOL_CATEGORIES.find((c) => c.id === categoryId)!;
+  const url = `${SITE_CONFIG.url}/${cat.slug}`;
+  return {
+    title: cat.seoTitle,
+    description: cat.seoDescription,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      url,
+      title: cat.seoTitle,
+      description: cat.seoDescription,
+      siteName: SITE_CONFIG.name,
+      images: [
+        {
+          url: "/logo/logo-stacked.png",
+          width: 1024,
+          height: 507,
+          alt: cat.label,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: cat.seoTitle,
+      description: cat.seoDescription,
+      images: ["/logo/logo-stacked.png"],
+    },
+  };
+}
 
 export function buildHomeJsonLd() {
   return [
@@ -7,7 +39,7 @@ export function buildHomeJsonLd() {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
+      url: `${SITE_CONFIG.url}/`,
       description: SITE_CONFIG.description,
       potentialAction: {
         "@type": "SearchAction",
@@ -24,7 +56,7 @@ export function buildHomeJsonLd() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: `${SITE_CONFIG.name} — All Free PDF, Image, Design & QR Tools`,
-      url: SITE_CONFIG.url,
+      url: `${SITE_CONFIG.url}/`,
       description: SITE_CONFIG.description,
       publisher: {
         "@type": "Organization",
@@ -32,6 +64,52 @@ export function buildHomeJsonLd() {
         url: SITE_CONFIG.url,
         logo: `${SITE_CONFIG.url}/logo/logo-icon.png`,
       },
+    },
+  ];
+}
+
+export function buildCategoryJsonLd(cat: CategoryMeta, tools: ToolDefinition[]) {
+  const catUrl = `${SITE_CONFIG.url}/${cat.slug}`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: cat.label,
+      url: catUrl,
+      description: cat.seoDescription,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: tools.map((t, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: t.name,
+          url: `${SITE_CONFIG.url}/${t.slug}`,
+        })),
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.url,
+        logo: `${SITE_CONFIG.url}/logo/logo-icon.png`,
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_CONFIG.url}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: cat.label,
+          item: catUrl,
+        },
+      ],
     },
   ];
 }

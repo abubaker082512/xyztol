@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { TOOL_CATEGORIES, type ToolCategoryId } from "@/config/site";
 import { getToolsByCategory } from "@/config/tools";
+import { buildCategoryJsonLd } from "@/lib/seo/schema";
 import { SmartWorkspace } from "@/components/workspace/SmartWorkspace";
 import { AdSlot } from "@/components/ads/AdSlot";
 
@@ -12,9 +13,17 @@ interface CategoryHubViewProps {
 export function CategoryHubView({ categoryId }: CategoryHubViewProps) {
   const cat = TOOL_CATEGORIES.find((c) => c.id === categoryId)!;
   const tools = getToolsByCategory(categoryId);
+  const jsonLd = buildCategoryJsonLd(cat, tools);
 
   return (
     <div className="swiss-grid-bg py-8 sm:py-12">
+      {jsonLd.map((block, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }}
+        />
+      ))}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-xs text-slate-500">
           <Link href="/" className="hover:text-blue-600">Home</Link>

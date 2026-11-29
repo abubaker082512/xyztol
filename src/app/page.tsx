@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import { ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { buildHomeJsonLd } from "@/lib/seo/schema";
 import { SmartWorkspace } from "@/components/workspace/SmartWorkspace";
 import { ToolDirectoryClient } from "@/components/seo/ToolDirectoryClient";
 import { AdSlot } from "@/components/ads/AdSlot";
+
+export const metadata: Metadata = {
+  title: `${SITE_CONFIG.name} — Drop Any File, Auto-Detect & Convert Free (PDF, Image, QR)`,
+  description: SITE_CONFIG.description,
+  alternates: {
+    canonical: `${SITE_CONFIG.url}/`,
+  },
+};
 
 export default function HomePage() {
   const jsonLd = buildHomeJsonLd();
