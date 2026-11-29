@@ -20,7 +20,7 @@ export function Footer() {
               <img
                 src="/logo/logo-horizontal.png"
                 alt="FreeTechTools.online — Smart File & QR Suite"
-                className="h-9 w-auto object-contain"
+                className="h-14 w-auto object-contain"
               />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
