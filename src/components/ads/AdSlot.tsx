@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { SITE_CONFIG } from "@/config/site";
 import { AD_SLOTS, getStoredConsent, type AdSlotId } from "@/lib/ads/adManager";
 
@@ -9,34 +9,31 @@ interface AdSlotProps {
   className?: string;
 }
 
+type AdsByGoogleQueue = Record<string, unknown>[] & {
+  requestNonPersonalizedAds?: number;
+};
+
 declare global {
   interface Window {
-    adsbygoogle?: Record<string, unknown>[];
+    adsbygoogle?: AdsByGoogleQueue;
   }
 }
 
 export function AdSlot({ slotId, className = "" }: AdSlotProps) {
   const spec = AD_SLOTS[slotId];
   const pushedRef = useRef(false);
-  const [consentGranted, setConsentGranted] = useState(false);
-
-  useEffect(() => {
-    const syncConsent = () => {
-      const c = getStoredConsent();
-      setConsentGranted(c === "accepted" || c === "essential-only");
-    };
-    syncConsent();
-    window.addEventListener("ftt-consent-updated", syncConsent);
-    return () => window.removeEventListener("ftt-consent-updated", syncConsent);
-  }, []);
 
   const hasLiveAdConfig =
-    SITE_CONFIG.adsense.enabled && Boolean(spec.envSlotKey) && consentGranted;
+    SITE_CONFIG.adsense.enabled && Boolean(spec.envSlotKey);
 
   useEffect(() => {
     if (!hasLiveAdConfig || pushedRef.current) return;
     try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      const queue = (window.adsbygoogle = window.adsbygoogle || []);
+      if (getStoredConsent() === "essential-only") {
+        queue.requestNonPersonalizedAds = 1;
+      }
+      queue.push({});
       pushedRef.current = true;
     } catch {
       // AdSense script may still be loading or blocked by user extension

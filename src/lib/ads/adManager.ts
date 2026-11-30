@@ -3,7 +3,7 @@ export type AdSlotId = "hero-bottom" | "result-companion" | "guide-in-article";
 export interface AdSlotSpec {
   id: AdSlotId;
   label: string;
-  format: "horizontal" | "rectangle" | "fluid";
+  format: "auto" | "rectangle" | "fluid";
   minHeightPx: number;
   envSlotKey: string;
 }
@@ -12,9 +12,9 @@ export const AD_SLOTS: Record<AdSlotId, AdSlotSpec> = {
   "hero-bottom": {
     id: "hero-bottom",
     label: "Advertisement",
-    format: "horizontal",
+    format: "auto",
     minHeightPx: 90,
-    envSlotKey: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO || "",
+    envSlotKey: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO || "6224458450",
   },
   "result-companion": {
     id: "result-companion",
