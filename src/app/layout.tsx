@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import Script from "next/script";
 import { SITE_CONFIG } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -50,6 +49,9 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
   },
+  other: {
+    "google-adsense-account": SITE_CONFIG.adsense.publisherId,
+  },
   openGraph: {
     type: "website",
     siteName: SITE_CONFIG.name,
@@ -80,15 +82,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={jakarta.className}>
+      <head>
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.adsense.publisherId}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-        {SITE_CONFIG.adsense.enabled && (
-          <Script
-            async
-            strategy="afterInteractive"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.adsense.publisherId}`}
-            crossOrigin="anonymous"
-          />
-        )}
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

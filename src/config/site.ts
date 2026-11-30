@@ -13,8 +13,8 @@ export const SITE_CONFIG = {
     label: "Built by ABT IT Innovations",
   },
   adsense: {
-    publisherId: process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "",
-    enabled: Boolean(process.env.NEXT_PUBLIC_ADSENSE_PUB_ID),
+    publisherId: process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "ca-pub-1320029155372496",
+    enabled: true,
   },
 } as const;
 
