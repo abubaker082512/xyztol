@@ -95,6 +95,11 @@ export function Footer() {
                 </li>
               ))}
               <li>
+                <Link href="/blog" className="font-semibold text-blue-600 hover:underline">
+                  Blog &amp; Comparisons
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-blue-600">
                   About Us
                 </Link>

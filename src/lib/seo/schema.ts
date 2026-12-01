@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG, TOOL_CATEGORIES, type CategoryMeta, type ToolCategoryId } from "@/config/site";
 import type { ToolDefinition } from "@/config/tools";
+import type { BlogPost } from "@/config/blog";
 
 export function buildCategoryMetadata(categoryId: ToolCategoryId): Metadata {
   const cat = TOOL_CATEGORIES.find((c) => c.id === categoryId)!;
@@ -187,4 +188,93 @@ export function buildToolJsonLd(tool: ToolDefinition) {
       })),
     },
   ];
+}
+
+export function buildBlogIndexJsonLd(posts: BlogPost[]) {
+  const blogUrl = `${SITE_CONFIG.url}/blog`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      name: `${SITE_CONFIG.name} Guides, Comparisons & Tutorials`,
+      url: blogUrl,
+      description:
+        "Guides, benchmarks, and comparisons covering browser-based PDF editing, image compression, QR codes, PSD/SVG conversion, and Core Web Vitals.",
+      blogPost: posts.map((p) => ({
+        "@type": "BlogPosting",
+        headline: p.title,
+        url: `${SITE_CONFIG.url}/blog/${p.slug}`,
+        datePublished: p.publishedAt,
+        dateModified: p.updatedAt,
+      })),
+      publisher: {
+        "@type": "Organization",
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.url,
+        logo: `${SITE_CONFIG.url}/logo/logo-icon.png`,
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_CONFIG.url}/` },
+        { "@type": "ListItem", position: 2, name: "Blog & Guides", item: blogUrl },
+      ],
+    },
+  ];
+}
+
+export function buildBlogPostJsonLd(post: BlogPost) {
+  const postUrl = `${SITE_CONFIG.url}/blog/${post.slug}`;
+  const blocks: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: post.title,
+      description: post.seoDescription,
+      url: postUrl,
+      mainEntityOfPage: postUrl,
+      image: `${SITE_CONFIG.url}/logo/logo-stacked.png`,
+      datePublished: post.publishedAt,
+      dateModified: post.updatedAt,
+      author: {
+        "@type": "Organization",
+        name: SITE_CONFIG.creator.name,
+        url: SITE_CONFIG.creator.url,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.url,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.url}/logo/logo-icon.png`,
+        },
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_CONFIG.url}/` },
+        { "@type": "ListItem", position: 2, name: "Blog & Guides", item: `${SITE_CONFIG.url}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+      ],
+    },
+  ];
+
+  if (post.faqs.length > 0) {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: post.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    });
+  }
+
+  return blocks;
 }

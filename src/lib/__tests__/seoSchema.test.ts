@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { TOOL_CATEGORIES } from "@/config/site";
 import { TOOLS, TOOLS_BY_ID, getToolsByCategory } from "@/config/tools";
+import { BLOG_POSTS } from "@/config/blog";
 import {
+  buildBlogIndexJsonLd,
+  buildBlogPostJsonLd,
   buildCategoryJsonLd,
   buildCategoryMetadata,
   buildHomeJsonLd,
@@ -9,7 +12,7 @@ import {
 } from "@/lib/seo/schema";
 import sitemap from "@/app/sitemap";
 
-describe("TOOLS catalog and SEO schemas", () => {
+describe("TOOLS, BLOG & SEO schemas", () => {
   it("has 25 unique tool slugs and IDs", () => {
     expect(TOOLS.length).toBe(25);
     const slugs = new Set(TOOLS.map((t) => t.slug));
@@ -24,9 +27,15 @@ describe("TOOLS catalog and SEO schemas", () => {
         expect(TOOLS_BY_ID[rel], `${tool.id} references missing ${rel}`).toBeDefined();
       }
     }
+    for (const post of BLOG_POSTS) {
+      expect(post.platforms.length).toBeGreaterThanOrEqual(4);
+      for (const rel of post.relatedToolIds) {
+        expect(TOOLS_BY_ID[rel], `Blog ${post.slug} references missing ${rel}`).toBeDefined();
+      }
+    }
   });
 
-  it("generates complete JSON-LD schemas for home, categories, and every tool", () => {
+  it("generates complete JSON-LD schemas for home, categories, tools, and blog", () => {
     const home = buildHomeJsonLd();
     expect(home.length).toBe(2);
 
@@ -45,15 +54,23 @@ describe("TOOLS catalog and SEO schemas", () => {
       expect(ld[0]["@type"]).toBe("WebApplication");
       expect(ld[3]["@type"]).toBe("FAQPage");
     }
+
+    const blogIndexLd = buildBlogIndexJsonLd(BLOG_POSTS);
+    expect(blogIndexLd[0]["@type"]).toBe("Blog");
+    for (const post of BLOG_POSTS) {
+      const postLd = buildBlogPostJsonLd(post);
+      expect(postLd[0]["@type"]).toBe("Article");
+      expect(postLd[1]["@type"]).toBe("BreadcrumbList");
+    }
   });
 
-  it("generates 34 unique canonical URLs in sitemap.xml", () => {
+  it("generates 45 unique canonical URLs in sitemap.xml", () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
-    expect(entries.length).toBe(34);
-    expect(new Set(urls).size).toBe(34);
+    expect(entries.length).toBe(45);
+    expect(new Set(urls).size).toBe(45);
     expect(urls).toContain("https://freetechtools.online/");
-    expect(urls).toContain("https://freetechtools.online/merge-pdf");
-    expect(urls).toContain("https://freetechtools.online/qr-code-generator");
+    expect(urls).toContain("https://freetechtools.online/blog");
+    expect(urls).toContain("https://freetechtools.online/blog/best-ilovepdf-alternatives-private-browser-pdf-tools");
   });
 });

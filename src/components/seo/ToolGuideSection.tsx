@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { CheckCircle2, HelpCircle, Lightbulb, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, HelpCircle, Lightbulb, ShieldCheck } from "lucide-react";
 import type { ToolDefinition } from "@/config/tools";
+import { BLOG_POSTS } from "@/config/blog";
 import { AdSlot } from "@/components/ads/AdSlot";
 
 interface ToolGuideSectionProps {
@@ -8,6 +9,10 @@ interface ToolGuideSectionProps {
 }
 
 export function ToolGuideSection({ tool }: ToolGuideSectionProps) {
+  const matchingPosts = BLOG_POSTS.filter(
+    (p) => p.relatedToolIds.includes(tool.id) || p.category === tool.category
+  ).slice(0, 2);
+
   return (
     <div className="mt-12 space-y-10">
       {/* How-To Steps */}
@@ -106,6 +111,37 @@ export function ToolGuideSection({ tool }: ToolGuideSectionProps) {
           ))}
         </div>
       </section>
+
+      {matchingPosts.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <BookOpen className="h-5 w-5 text-blue-600" />
+            Related Guides &amp; Platform Comparisons
+          </h2>
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {matchingPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/60 p-4 transition hover:border-blue-400 hover:bg-white"
+              >
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                    {post.readTime}
+                  </span>
+                  <h3 className="mt-1 text-sm font-bold text-slate-900 group-hover:text-blue-600">
+                    {post.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-600 line-clamp-2">{post.excerpt}</p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-600">
+                  Read guide <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

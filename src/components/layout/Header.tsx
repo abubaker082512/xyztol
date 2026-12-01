@@ -47,6 +47,12 @@ export function Header() {
             </Link>
           ))}
           <Link
+            href="/blog"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+          >
+            Blog
+          </Link>
+          <Link
             href="/about"
             className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
           >
@@ -132,6 +138,13 @@ export function Header() {
                 {cat.label}
               </Link>
             ))}
+            <Link
+              href="/blog"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              Blog &amp; Guides
+            </Link>
             <Link
               href="/about"
               onClick={() => setMobileOpen(false)}
